@@ -125,8 +125,8 @@ async function handleLogin(request: Request, env: Bindings) {
 	let clientRequestKeyEnc: Uint8Array;
 	try {
 		[tokenKey, clientRequestKeyEnc] = await issuerKeys(env);
-	} catch (err) {
-		return new Response('Failure to decode token verification key. ' + err, { status: 404 });
+	} catch (error) {
+		return new Response('Failure to decode token verification key. ' + error, { status: 404 });
 	}
 
 	const fixedRedemptionContext = new Uint8Array(32);
@@ -138,7 +138,7 @@ async function handleLogin(request: Request, env: Bindings) {
 
 	const authorizationHeader = request.headers.get('Authorization');
 	if (authorizationHeader) {
-		let authorizations: AuthorizationHeader[];
+		let authorizations: Array<AuthorizationHeader>;
 		try {
 			authorizations = AuthorizationHeader.parse(TOKEN_TYPES.BLIND_RSA, authorizationHeader);
 		} catch {

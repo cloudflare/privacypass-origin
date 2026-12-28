@@ -1,12 +1,11 @@
 #!/usr/bin/env node
-import path from 'path';
+import path from 'node:path';
 import dotenv from 'dotenv';
-import { fileURLToPath } from 'url';
 import sade from 'sade';
 
 import { buildCmd } from './build.js';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const __dirname = import.meta.dirname;
 dotenv.config({
 	path: path.join(__dirname, '..', '.env'),
 });
