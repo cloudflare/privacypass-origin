@@ -1,6 +1,5 @@
 import type { Bindings } from './bindings';
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export default (_env: Bindings) => `<!DOCTYPE html>
 <html lang="en">
 <head>
