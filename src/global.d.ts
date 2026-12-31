@@ -1,5 +1,5 @@
 declare global {
-	// values are statically replaced at compile time by esbuild.
+	// values are statically replaced at compile time by `vp pack`.
 	// See scripts/build.js for more information.
 	const RELEASE: string;
 
