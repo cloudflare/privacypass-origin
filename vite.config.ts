@@ -18,8 +18,11 @@ export default defineConfig({
 	lint: {
 		extends: [cloudflare],
 		env: cloudflare.env,
+		jsPlugins: [{ name: 'vite-plus', specifier: 'vite-plus/oxlint-plugin' }],
 		ignorePatterns: [...cloudflare.ignorePatterns, 'dist/**'],
 		rules: {
+			'vite-plus/prefer-vite-plus-imports': 'error',
+
 			// `replaceAll` is ES2021; tsconfig.json sets `lib` to ES2020.
 			'unicorn/prefer-string-replace-all': 'off',
 

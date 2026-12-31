@@ -19,8 +19,10 @@
 		"build": "tsc && node scripts/cli.js build",
 		"deploy:production": "wrangler publish --no-bundle --env production",
 		"dev": "wrangler dev --env production",
+		"check": "vp check",
+		"check:fix": "vp check --fix",
 		"format": "vp fmt",
-		"lint": "vp lint && vp fmt --check"
+		"lint": "vp check"
 	},
 	"devDependencies": {
 		"@cloudflare/oxlint-config": "0.4.0",
