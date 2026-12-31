@@ -28,7 +28,6 @@
 		"@cloudflare/oxlint-config": "0.4.0",
 		"@cloudflare/workers-types": "^5.20261023.1",
 		"dotenv": "16.3.1",
-		"esbuild": "0.28.1",
 		"git-rev-sync": "^3.0.2",
 		"sade": "^1.8.1",
 		"vite-plus": "1.12.0",
