@@ -16,7 +16,7 @@
 	"homepage": "https://github.com/cloudflare/privacypass-origin#readme",
 	"repository": "github:cloudflare/privacypass-origin",
 	"scripts": {
-		"build": "tsc && node scripts/cli.js build",
+		"build": "vp run build:worker",
 		"deploy:production": "wrangler publish --no-bundle --env production",
 		"dev": "wrangler dev --env production",
 		"check": "vp check",

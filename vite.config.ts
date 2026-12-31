@@ -2,6 +2,19 @@ import cloudflare from '@cloudflare/oxlint-config/vite-plus';
 import { defineConfig } from 'vite-plus';
 
 export default defineConfig({
+	// The npm scripts call these tasks.
+	run: {
+		tasks: {
+			// Bundling does not report type errors.
+			'check:types': 'vp check --no-fmt --no-lint',
+			// Not cached: it reads the Git state and can create a Sentry release.
+			'build:worker': {
+				command: 'node scripts/cli.js build',
+				dependsOn: ['check:types'],
+				cache: false,
+			},
+		},
+	},
 	fmt: {
 		semi: true,
 		printWidth: 100,
