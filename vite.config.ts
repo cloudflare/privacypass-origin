@@ -24,12 +24,25 @@ export default defineConfig({
 			'unicorn/prefer-string-replace-all': 'off',
 
 			// Rules this project already enforced that are not in the preset.
+			'eslint/no-constant-condition': ['error', { checkLoops: 'all' }],
 			'eslint/no-inner-declarations': 'error',
-			'eslint/no-unused-vars': ['error', { args: 'after-used', argsIgnorePattern: '^_' }],
+			// Oxlint ignores a `_` prefix by default. `^$` matches no name, so those are reported too.
+			'eslint/no-unused-vars': [
+				'error',
+				{ args: 'after-used', argsIgnorePattern: '^$', varsIgnorePattern: '^$' },
+			],
+			'typescript/no-namespace': 'error',
 			'typescript/no-require-imports': 'error',
 			'typescript/no-this-alias': 'error',
 			'typescript/no-unsafe-function-type': 'error',
 			'typescript/no-wrapper-object-types': 'error',
 		},
+		overrides: [
+			{
+				// The preset turns this off for TypeScript in an override, so it is restored in one.
+				files: ['**/*.ts'],
+				rules: { 'eslint/no-class-assign': 'error' },
+			},
+		],
 	},
 });
