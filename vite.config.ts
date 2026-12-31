@@ -32,6 +32,11 @@ export default defineConfig({
 				{ args: 'after-used', argsIgnorePattern: '^$', varsIgnorePattern: '^$' },
 			],
 			'typescript/no-namespace': 'error',
+			// `ban-types` also reported `{}` inside intersections such as `T & {}`.
+			'typescript/no-restricted-types': [
+				'error',
+				{ types: { '{}': 'Use `object`, `unknown` or `Record<string, never>`.' } },
+			],
 			'typescript/no-require-imports': 'error',
 			'typescript/no-this-alias': 'error',
 			'typescript/no-unsafe-function-type': 'error',
