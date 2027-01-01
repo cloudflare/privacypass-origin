@@ -16,38 +16,29 @@
 	"homepage": "https://github.com/cloudflare/privacypass-origin#readme",
 	"repository": "github:cloudflare/privacypass-origin",
 	"scripts": {
-		"build": "tsc && node scripts/cli.js build",
+		"build": "vp run build:worker",
 		"deploy:production": "wrangler publish --no-bundle --env production",
 		"dev": "wrangler dev --env production",
-		"format": "prettier --write  '*.{json,js}' 'scripts/*.{js,ts}' 'src/**/*.{js,ts}'",
-		"lint": "eslint src && prettier --check '*.{json,js}' 'scripts/*.{js,ts}' 'src/**/*.{js,ts}'"
-	},
-	"eslintConfig": {
-		"parserOptions": {
-			"ecmaVersion": 2020,
-			"sourceType": "module"
-		},
-		"root": true,
-		"extends": [
-			"typescript",
-			"prettier"
-		]
+		"check": "vp check",
+		"check:fix": "vp check --fix",
+		"format": "vp fmt",
+		"lint": "vp check"
 	},
 	"devDependencies": {
+		"@cloudflare/oxlint-config": "0.4.0",
 		"@cloudflare/workers-types": "^5.20261023.1",
 		"dotenv": "16.3.1",
-		"esbuild": "0.28.1",
-		"eslint": "8.50.0",
-		"eslint-config-prettier": "9.0.0",
-		"eslint-config-typescript": "^3.0.0",
 		"git-rev-sync": "^3.0.2",
-		"prettier": "3.0.3",
 		"sade": "^1.8.1",
+		"vite-plus": "1.12.0",
 		"wrangler": "4.156.0"
 	},
 	"dependencies": {
 		"@cloudflare/privacypass-ts": "^0.9.0",
 		"@sentry/cli": "^2.20.6",
 		"typescript": "^5.2.2"
+	},
+	"overrides": {
+		"vite": "npm:@voidzero-dev/vite-plus-core@8.4.5000"
 	}
 }

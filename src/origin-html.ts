@@ -1,4 +1,4 @@
-import { Bindings } from './bindings';
+import type { Bindings } from './bindings';
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export default (_env: Bindings) => `<!DOCTYPE html>
